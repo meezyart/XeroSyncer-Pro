@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Convert Venmo, Cash App and PayPal CSV statements to Xero with separate fee rows. Files stay in your browser.">
+  <title>Payment Processor → Xero</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+<main class="container">
+  <header class="header"><h1>Payment Processor → Xero</h1><p>Convert Venmo, PayPal &amp; Cash App statements to Xero format</p><p class="privacy">Files stay in your browser. USD CSV exports only.</p></header>
+  <section class="upload-zone" id="dropzone" aria-label="Upload statements">
+    <h2>Drop files here or browse</h2><p>Select any mix of Venmo, Cash App and PayPal CSV files.</p>
+    <label class="file-picker">Choose CSV files <input id="files" type="file" accept=".csv,text/csv" multiple></label>
+  </section>
+  <details class="settings"><summary>Account &amp; conversion rules</summary>
+    <label class="checkbox-label"><input id="ownAccount" type="checkbox">These Cash App and PayPal statements belong to Unified Pieces.</label>
+    <p>Confirm this to assign clearing codes to incoming payments of $500 or less. Venmo uses the “To” name. COGS, payments over $500, refunds, transfers, holds and unknown transaction types remain uncoded.</p>
+    <p>Dates use YYYY-MM-DD or US MM/DD/YYYY. Amount is gross; Net Amount preserves the source net (or gross minus the explicit fee if absent). Each nonzero fee becomes a separate negative row. No fees are inferred from gross/net differences.</p>
+    <p>Cancelled, failed, declined, expired and pending payments are skipped and counted. Exact repeated transaction IDs are skipped; conflicting IDs block download. Missing fee columns are reported. Text beginning with a spreadsheet formula character is prefixed with an apostrophe in downloads.</p>
+  </details>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="results" hidden aria-label="Conversion results">
+    <div class="stats">
+      <div class="stat-card blue"><p class="stat-label">Files</p><p class="stat-value" id="fileCount">0</p></div>
+      <div class="stat-card green"><p class="stat-label">Output rows</p><p class="stat-value" id="rowCount">0</p></div>
+      <div class="stat-card orange"><p class="stat-label">Fee rows</p><p class="stat-value" id="feeCount">0</p></div>
+      <div class="stat-card purple"><p class="stat-label">Total fees</p><p class="stat-value" id="feeTotal">$0.00</p></div>
+    </div>
+    <div id="errorBox" class="notice error" hidden><h2>Fix these records before download</h2><ul id="issues"></ul></div>
+    <details id="warningBox" class="notice" hidden><summary>Review conversion notes</summary><ul id="warnings"></ul></details>
+    <section class="preview-section"><h2>Verify platforms &amp; fees</h2><div class="table-container"><table id="reports" aria-label="Platform and fee counts"></table></div></section>
+    <div class="actions"><button class="btn btn-primary" id="download" disabled>Download Xero CSV</button><button class="btn btn-secondary" id="downloadFees" disabled>Download fees for review</button><button class="btn btn-secondary" id="reset">Upload new files</button></div>
+    <p class="preview-note">The main CSV already includes fees. The fees-only file is for review; importing both would duplicate fees.</p>
+    <section class="preview-section"><h2>Transaction preview</h2><label class="checkbox-label"><input id="feesOnly" type="checkbox">Show fee rows only</label><div class="table-container"><table id="preview" aria-label="Xero transaction preview"></table></div>
+    <div class="pagination"><button id="previous" class="btn btn-secondary">Previous</button><span id="pageInfo"></span><button id="next" class="btn btn-secondary">Next</button></div><p class="preview-note">Preview shows 50 rows per page. Download includes all rows, sorted by date.</p></section>
+  </section>
+</main>
+<script>/* CORE */</script>
+<script>/* UI */</script>
+</body></html>

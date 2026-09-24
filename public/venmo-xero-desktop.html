@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Convert Venmo, Cash App and PayPal CSV statements to Xero with separate fee rows. Files stay in your browser.">
+  <title>Payment Processor → Xero</title>
+  <style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;background:linear-gradient(135deg,#eff6ff,#e0e7ff);min-height:100vh;padding:2rem}.app{min-height:100vh}.container{max-width:1400px;margin:0 auto}.header{background:#fff;border-radius:12px;padding:2rem;margin-bottom:1.5rem;box-shadow:0 4px 6px #0000001a}.header h1{font-size:2rem;color:#1f2937;margin-bottom:.5rem}.header p{color:#6b7280}.upload-zone{background:#fff;border:2px dashed #4F46E5;border-radius:12px;padding:3rem;text-align:center;cursor:pointer;transition:all .3s}.upload-zone:hover{background:#f9fafb}.upload-zone.dragover{background:#eef2ff;border-color:#4338ca}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem}.stat-card{background:#fff;padding:1.5rem;border-radius:8px;text-align:center;box-shadow:0 2px 4px #0000000d}.stat-card.blue{background:#eff6ff}.stat-card.green{background:#f0fdf4}.stat-card.orange{background:#fff7ed}.stat-card.purple{background:#f5f3ff}.stat-label{font-size:.875rem;font-weight:500;margin-bottom:.5rem;color:#6b7280}.stat-value{font-size:2rem;font-weight:700;color:#1f2937}.stat-subvalue{margin-top:.25rem;font-size:.875rem;color:#4b5563}.actions{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}.btn{padding:1rem 2rem;border:none;border-radius:8px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;transition:all .3s}.btn-primary{background:#4f46e5;color:#fff}.btn-primary:hover{background:#4338ca}.btn-secondary{background:#6b7280;color:#fff}.table-container{width:100%;overflow-x:auto;border-radius:12px;box-shadow:0 4px 6px #0000000d}table{width:100%;border-collapse:collapse;background:#fff}th{background:#f9fafb;padding:.75rem;text-align:left;font-weight:600}td{padding:.75rem;border-bottom:1px solid #E5E7EB}th.numeric,td.numeric{text-align:right}td.numeric{font-variant-numeric:tabular-nums}.preview-section{margin-bottom:2rem}.preview-section h2{margin-bottom:1rem;color:#1f2937}.preview-note{margin-top:.75rem;color:#6b7280;font-size:.875rem}.badge{padding:.25rem .75rem;border-radius:9999px;font-size:.75rem;font-weight:500}.badge-payment{background:#f0fdf4;color:#15803d}.badge-fee{background:#fff7ed;color:#c2410c}.badge-refund{background:#ecfeff;color:#0f766e}.badge-transfer,.badge-card{background:#f1f5f9;color:#1e293b}.badge-default,.badge-info{background:#e5e7eb;color:#374151}.truncate{max-width:320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.amount{font-variant-numeric:tabular-nums;text-align:right}.file-list{display:flex;flex-direction:column;gap:.5rem;margin-top:1.5rem}.file-item{display:inline-flex;align-items:center;gap:.5rem;background:#fff;padding:.75rem 1rem;border-radius:8px;box-shadow:0 2px 4px #0000000d}.spinner{border:4px solid #E5E7EB;border-top:4px solid #4F46E5;border-radius:50%;width:48px;height:48px;animation:spin 1s linear infinite;margin:0 auto 1rem}@keyframes spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}.config-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:#00000080;display:flex;align-items:center;justify-content:center;z-index:1000}.config-panel{background:#fff;border-radius:16px;width:90%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:0 25px 50px #00000040}.config-header{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 2rem;border-bottom:1px solid #E5E7EB}.config-header h3{display:flex;align-items:center;gap:.5rem;margin:0;color:#1f2937;font-size:1.25rem}.close-btn{background:none;border:none;cursor:pointer;padding:.5rem;border-radius:6px;color:#6b7280;transition:all .2s}.close-btn:hover{background:#f3f4f6;color:#374151}.config-content{padding:2rem}.config-section{margin-bottom:2rem}.config-section:last-child{margin-bottom:0}.config-section h4{color:#1f2937;margin-bottom:1rem;font-size:1rem;font-weight:600}.checkbox-label{display:flex;align-items:center;gap:.75rem;cursor:pointer;color:#374151;font-size:.95rem;line-height:1.5}.checkbox-label input[type=checkbox]{width:18px;height:18px;accent-color:#4F46E5;cursor:pointer}.config-input{width:100%;padding:.75rem 1rem;border:1px solid #D1D5DB;border-radius:8px;font-size:.95rem;margin-top:.5rem;transition:border-color .2s}.config-input:focus{outline:none;border-color:#4f46e5;box-shadow:0 0 0 3px #4f46e51a}.config-input::placeholder{color:#9ca3af}.config-help{display:flex;align-items:flex-start;gap:.5rem;margin-top:.5rem;padding:.75rem;background:#f8fafc;border-radius:6px;font-size:.85rem;color:#64748b;line-height:1.4}.config-help svg{margin-top:.1rem;flex-shrink:0}.config-footer{padding:1.5rem 2rem;border-top:1px solid #E5E7EB;background:#f9fafb;border-radius:0 0 16px 16px}.config-note{display:flex;align-items:center;gap:.5rem;margin:0;font-size:.85rem;color:#6b7280}.config-trigger{background:#f3f4f6;border:1px solid #D1D5DB;color:#374151;padding:.5rem 1rem;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:.5rem;font-size:.9rem;transition:all .2s}.config-trigger:hover{background:#e5e7eb;border-color:#9ca3af}.config-description{color:#666;font-size:.9rem;margin-bottom:15px}.analysis-codes-group{border:1px solid #e5e7eb;border-radius:8px;padding:15px;margin-bottom:15px;background-color:#fafafa}.analysis-codes-group h5{margin:0 0 12px;color:#374151;font-weight:600;font-size:.95rem}.analysis-code-row{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.analysis-code-row:last-child{margin-bottom:0}.analysis-code-row label{font-size:.85rem;color:#555;font-weight:500}.analysis-code-row .config-input{font-size:.9rem}
+[hidden]{display:none!important}.privacy,.settings p{margin-top:.75rem}.file-picker{display:block;margin:1.5rem auto 0}input[type=file]{display:block;margin:1rem auto;max-width:100%;font:inherit}.settings{background:#fff;border-radius:12px;padding:1.25rem;margin:1.25rem 0}.settings summary,summary{cursor:pointer;font-weight:600}.settings label{margin-top:1rem}.settings p{line-height:1.6;color:#4b5563}#status{margin:1.25rem 0;line-height:1.6}.notice{padding:1.25rem;background:#fffbeb;border-radius:12px;margin-bottom:1.25rem}.error{background:#fff1f2}.notice ul{padding-left:1.5rem;max-height:16rem;overflow:auto}.notice li{margin:.5rem 0}.actions{flex-wrap:wrap}.btn:disabled{opacity:.5;cursor:not-allowed}.checkbox-label{margin-bottom:1rem}.preview-note{margin-bottom:1rem}.pagination{display:flex;align-items:center;gap:1rem;margin-top:1rem}:focus-visible{outline:3px solid #312e81;outline-offset:4px}td{max-width:28rem;overflow-wrap:anywhere}h2{font-size:1.25rem}input[type=checkbox]{flex-shrink:0}@media(max-width:640px){body{padding:1rem}.header{padding:1.25rem}.header h1{font-size:1.6rem}.upload-zone{padding:1.5rem}.actions .btn{width:100%;justify-content:center}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-card{padding:1rem}.pagination .btn{padding:.75rem}}
+</style>
+</head>
+<body>
+<main class="container">
+  <header class="header"><h1>Payment Processor → Xero</h1><p>Convert Venmo, PayPal &amp; Cash App statements to Xero format</p><p class="privacy">Files stay in your browser. USD CSV exports only.</p></header>
+  <section class="upload-zone" id="dropzone" aria-label="Upload statements">
+    <h2>Drop files here or browse</h2><p>Select any mix of Venmo, Cash App and PayPal CSV files.</p>
+    <label class="file-picker">Choose CSV files <input id="files" type="file" accept=".csv,text/csv" multiple></label>
+  </section>
+  <details class="settings"><summary>Account &amp; conversion rules</summary>
+    <label class="checkbox-label"><input id="ownAccount" type="checkbox">These Cash App and PayPal statements belong to Unified Pieces.</label>
+    <p>Confirm this to assign clearing codes to incoming payments of $500 or less. Venmo uses the “To” name. COGS, payments over $500, refunds, transfers, holds and unknown transaction types remain uncoded.</p>
+    <p>Dates use YYYY-MM-DD or US MM/DD/YYYY. Amount is gross; Net Amount preserves the source net (or gross minus the explicit fee if absent). Each nonzero fee becomes a separate negative row. No fees are inferred from gross/net differences.</p>
+    <p>Cancelled, failed, declined, expired and pending payments are skipped and counted. Exact repeated transaction IDs are skipped; conflicting IDs block download. Missing fee columns are reported. Text beginning with a spreadsheet formula character is prefixed with an apostrophe in downloads.</p>
+  </details>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="results" hidden aria-label="Conversion results">
+    <div class="stats">
+      <div class="stat-card blue"><p class="stat-label">Files</p><p class="stat-value" id="fileCount">0</p></div>
+      <div class="stat-card green"><p class="stat-label">Output rows</p><p class="stat-value" id="rowCount">0</p></div>
+      <div class="stat-card orange"><p class="stat-label">Fee rows</p><p class="stat-value" id="feeCount">0</p></div>
+      <div class="stat-card purple"><p class="stat-label">Total fees</p><p class="stat-value" id="feeTotal">$0.00</p></div>
+    </div>
+    <div id="errorBox" class="notice error" hidden><h2>Fix these records before download</h2><ul id="issues"></ul></div>
+    <details id="warningBox" class="notice" hidden><summary>Review conversion notes</summary><ul id="warnings"></ul></details>
+    <section class="preview-section"><h2>Verify platforms &amp; fees</h2><div class="table-container"><table id="reports" aria-label="Platform and fee counts"></table></div></section>
+    <div class="actions"><button class="btn btn-primary" id="download" disabled>Download Xero CSV</button><button class="btn btn-secondary" id="downloadFees" disabled>Download fees for review</button><button class="btn btn-secondary" id="reset">Upload new files</button></div>
+    <p class="preview-note">The main CSV already includes fees. The fees-only file is for review; importing both would duplicate fees.</p>
+    <section class="preview-section"><h2>Transaction preview</h2><label class="checkbox-label"><input id="feesOnly" type="checkbox">Show fee rows only</label><div class="table-container"><table id="preview" aria-label="Xero transaction preview"></table></div>
+    <div class="pagination"><button id="previous" class="btn btn-secondary">Previous</button><span id="pageInfo"></span><button id="next" class="btn btn-secondary">Next</button></div><p class="preview-note">Preview shows 50 rows per page. Download includes all rows, sorted by date.</p></section>
+  </section>
+</main>
+<script>(function (root) {
+  'use strict';
+  const COLUMNS = ['Date', 'Payee', 'Description', 'Reference', 'Amount', 'Net Amount', 'Transaction Fee', 'Transaction Type', 'Check No.', 'Analysis Code'];
+  const CODES = { Venmo: 'SH-60004 - Shoplify Venmo Clearing Account', 'Cash App': 'SH-60005 - Shopify Cash App Clearing Account', PayPal: 'SH-60006 - Shopify PayPal Clearing Account' };
+  const key = value => String(value ?? '').replace(/^\uFEFF/, '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const cleanName = value => String(value ?? '').replace(/\((?:no-email|Related to order)\)/gi, '').trim();
+  const absent = value => value == null || /^(?:|\(none\)|n\/a)$/i.test(String(value).trim());
+  function money(value, required = false) {
+    if (absent(value)) { if (required) throw new Error('Missing transaction amount'); return null; }
+    let s = String(value).trim().replace(/\u2212/g, '-');
+    const parens = /^\(.*\)$/.test(s);
+    if (parens) s = s.slice(1, -1);
+    s = s.replace(/\$/g, '').replace(/\s/g, '');
+    if (!/^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(s) || (parens && /^[+-]/.test(s))) throw new Error('Invalid currency value: ' + value);
+    const negative = parens || s.startsWith('-');
+    const [whole, fraction = ''] = s.replace(/^[+-]/, '').replace(/,/g, '').split('.');
+    const cents = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+    if (!Number.isSafeInteger(cents)) throw new Error('Amount is too large');
+    return negative ? -cents : cents;
+  }
+  const decimal = cents => (cents / 100).toFixed(2);
+  function date(value) {
+    const s = String(value ?? '').trim();
+    let y, m, d, match;
+    if ((match = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T].*)?$/))) [, y, m, d] = match;
+    else if ((match = s.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?:[ T].*)?$/))) [, m, d, y] = match;
+    else throw new Error('Unrecognized date (use YYYY-MM-DD or MM/DD/YYYY): ' + s);
+    const check = new Date(Date.UTC(Number(y), Number(m) - 1, Number(d)));
+    if (check.getUTCFullYear() !== Number(y) || check.getUTCMonth() + 1 !== Number(m) || check.getUTCDate() !== Number(d)) throw new Error('Invalid date: ' + s);
+    return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+  }
+  // CSV parser supports quoted commas, escaped quotes, embedded newlines and CRLF.
+  function parseCSV(text) {
+    const rows = []; let row = [], field = '', quoted = false, closed = false;
+    text = String(text).replace(/^\uFEFF/, '');
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else { quoted = false; closed = true; } }
+        else field += c;
+      } else if (c === ',' || c === '\n' || c === '\r') {
+        row.push(field); field = ''; closed = false;
+        if (c !== ',') { rows.push(row); row = []; if (c === '\r' && text[i + 1] === '\n') i++; }
+      } else if (c === '"') {
+        if (field || closed) throw new Error('Unexpected quote in CSV');
+        quoted = true;
+      } else { if (closed) throw new Error('Unexpected text after a quoted CSV field'); field += c; }
+    }
+    if (quoted) throw new Error('Unclosed quoted CSV field');
+    if (field || row.length || closed) { row.push(field); rows.push(row); }
+    return rows;
+  }
+  function detectPlatform(headers) {
+    const h = new Set(headers.map(key));
+    const has = (...names) => names.some(n => h.has(n));
+    const dated = has('date', 'datetime', 'transaction date');
+    if (!dated || !has('transaction id', 'id')) return null;
+    if (has('from') && has('to') && has('amount (total)', 'amount (usd)', 'amount')) return 'Venmo';
+    if (has('gross') && has('fee') && has('net') && has('name', 'type')) return 'PayPal';
+    if (has('amount', 'amount (usd)') && has('name', 'transaction partner', 'transaction type', 'cash app fee') && has('note', 'notes', 'fee', 'fees', 'transaction type')) return 'Cash App';
+    return null;
+  }
+  function transactionType(raw) {
+    const s = key(raw);
+    if (/refund|chargeback|reversal/.test(s)) return 'Refund';
+    if (/hold|release|authorization/.test(s)) return 'Hold';
+    if (/transfer|withdraw|deposit|cash out|cashout|add cash|general currency conversion/.test(s)) return 'Transfer';
+    if (/fee/.test(s)) return 'Fee';
+    if (!s || /^(?:payment|charge|cash app payment|cash app pay|cash card|card|purchase)$/.test(s) || /payment|purchase/.test(s)) return 'Payment';
+    return String(raw).trim(); // Unknown types never receive a clearing code.
+  }
+  function formatRow(row, platform, options = {}) {
+    const get = (...names) => { for (const name of names) if (!absent(row[name])) return row[name]; return ''; };
+    const type = transactionType(get('type', 'transaction type'));
+    const status = key(get('status', 'state', 'payment status', 'transaction status'));
+    if (/^(?:cancelled|canceled|failed|denied|declined|expired|pending|incomplete)$/.test(status) && type !== 'Hold') return { rows: [], skipped: 'status', warnings: [] };
+    const currency = key(get('currency', 'currency code'));
+    if (currency && currency !== 'usd') throw new Error('Only USD transactions are supported; found ' + currency.toUpperCase());
+    let gross = money(get(platform === 'Venmo' ? 'amount (total)' : platform === 'PayPal' ? 'gross' : 'amount', 'amount (usd)', 'amount'), true);
+    const feeRaw = get(platform === 'Venmo' ? 'amount (fee)' : 'fee', 'fee', 'fees', 'cash app fee', 'transaction fee', 'processor fee');
+    const fee = Math.abs(money(feeRaw) ?? 0);
+    const netRaw = get(platform === 'Venmo' ? 'amount (net)' : 'net', 'net', 'net amount', 'net amount (usd)', 'net amount ($)', 'net total', 'settled amount');
+    const from = cleanName(get('from')), to = cleanName(get('to'));
+    const own = name => key(name) === 'unified pieces';
+    if (platform === 'Venmo' && own(from) && !own(to) && gross > 0) gross = -gross;
+    const net = money(netRaw) ?? gross - fee;
+    const warnings = [];
+    if (absent(netRaw)) warnings.push('Net amount calculated from gross minus the explicit fee.');
+    if (net !== gross - fee && type !== 'Fee') warnings.push('Source net does not equal gross minus fee; source net preserved.');
+    if (!gross && !fee) {
+      if (net) throw new Error('Zero gross has a nonzero net; review the source');
+      return { rows: [], skipped: 'zero', warnings: [] };
+    }
+    const day = date(get('datetime', 'date', 'transaction date'));
+    const reference = get('transaction id', 'id');
+    if (!reference) throw new Error('Missing Transaction ID');
+    const note = get('note', 'notes', 'item title');
+    let payee = platform === 'Venmo' ? (own(from) ? to : own(to) ? from : gross < 0 ? to : from) : cleanName(get('name', 'transaction partner', 'payee', 'transaction name'));
+    if (own(payee)) payee = '';
+    if (!payee && type !== 'Fee') warnings.push('Counterparty name is missing; Payee left blank.');
+    const cogs = /\bcogs\b|cost of goods sold/i.test([get('category'), get('type', 'transaction type'), note].join(' '));
+    const inboundToOwn = platform === 'Venmo' ? own(to) && !own(from) : options.confirmUnifiedPieces === true;
+    const code = type === 'Payment' && gross > 0 && gross <= 50000 && inboundToOwn && !cogs ? CODES[platform] : '';
+    function output(who, description, amount, netAmount, kind, analysis) {
+      return Object.fromEntries(COLUMNS.map((c, i) => [c, [day, who, description, reference, decimal(amount), decimal(netAmount), '0.00', kind, '', analysis][i]]));
+    }
+    const feeRow = value => output(platform, 'Fee', -Math.abs(value), -Math.abs(value), 'Fee', `6334 - ${platform} Fee`);
+    if (type === 'Fee') return { rows: [feeRow(fee || gross)], warnings };
+    const rows = gross ? [output(payee, type + (note ? ' - ' + note : ''), gross, net, type, code)] : [];
+    if (fee) rows.push(feeRow(fee));
+    return { rows, warnings };
+  }
+  function convert(files, options = {}) {
+    const rows = [], reports = [], errors = [], seen = new Map();
+    for (const file of files) {
+      const report = { name: file.name, platform: '', transactions: 0, feeCount: 0, feeCents: 0, zero: 0, status: 0, duplicates: 0, warnings: [], feeField: '' };
+      reports.push(report);
+      try {
+        const records = parseCSV(file.text);
+        const headerIndex = records.findIndex(r => detectPlatform(r));
+        if (headerIndex < 0) throw new Error('Unsupported or missing CSV headers');
+        const headers = records[headerIndex].map(key);
+        report.platform = detectPlatform(headers);
+        const named = headers.filter(Boolean);
+        if (new Set(named).size !== named.length) throw new Error('Duplicate column names');
+        report.feeField = ['amount (fee)', 'fee', 'fees', 'cash app fee', 'transaction fee', 'processor fee'].find(h => headers.includes(h)) || '';
+        if (!report.feeField) report.warnings.push('No fee column found. Fees cannot be verified and will not be inferred.');
+        for (let n = headerIndex + 1; n < records.length; n++) {
+          const record = records[n];
+          if (record.every(v => !v.trim())) continue;
+          if (record.map(key).join('|') === headers.join('|')) continue;
+          const row = Object.fromEntries(headers.flatMap((h, i) => h ? [[h, (record[i] ?? '').trim()]] : []));
+          const summaryFields = new Set(['beginning balance', 'ending balance', 'statement period venmo fees', 'year to date venmo fees', 'disclaimer']);
+          if (report.platform === 'Venmo' && Object.entries(row).every(([h, v]) => !v || summaryFields.has(h))) continue;
+          // Recognized Venmo statement summaries have no transaction ID or date.
+          if (report.platform === 'Venmo' && !row.id && !row['transaction id'] && !row.datetime && !row.date && record.some(v => /^(?:beginning balance|ending balance|total fees|total amount|account statement)/i.test(v.trim()))) continue;
+          try {
+            if (record.length !== headers.length) throw new Error('Column count does not match the header');
+            const result = formatRow(row, report.platform, options);
+            if (result.skipped) { report[result.skipped]++; continue; }
+            const identity = report.platform + ':' + (row['transaction id'] || row.id);
+            const signature = JSON.stringify(row);
+            if (seen.has(identity)) {
+              if (seen.get(identity) !== signature) throw new Error('Conflicting records share the same Transaction ID');
+              report.duplicates++; continue;
+            }
+            seen.set(identity, signature);
+            report.transactions++;
+            for (const warning of result.warnings) report.warnings.push(`Record ${n + 1}: ${warning}`);
+            for (const output of result.rows) {
+              rows.push(output);
+              if (output['Transaction Type'] === 'Fee') { report.feeCount++; report.feeCents += Math.abs(money(output.Amount)); }
+            }
+          } catch (error) { errors.push(`${file.name}, record ${n + 1}: ${error.message}`); }
+        }
+      } catch (error) { errors.push(`${file.name}: ${error.message}`); }
+    }
+    rows.sort((a, b) => a.Date.localeCompare(b.Date));
+    return { rows, reports, errors };
+  }
+  function csv(rows) {
+    const escape = (value, column) => {
+      let s = String(value ?? '');
+      if (!['Amount', 'Net Amount', 'Transaction Fee'].includes(column) && /^[\s]*[=+@-]/.test(s)) s = "'" + s;
+      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    return [COLUMNS.join(','), ...rows.map(row => COLUMNS.map(c => escape(row[c], c)).join(','))].join('\r\n') + '\r\n';
+  }
+  const api = { COLUMNS, CODES, money, date, parseCSV, detectPlatform, transactionType, formatRow, convert, csv };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.XeroConverter = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script>/* Files remain in memory in this browser; no uploads or transaction storage. */
+(() => {
+  'use strict';
+  const core = window.XeroConverter;
+  const $ = id => document.getElementById(id);
+  let files = [], result = null, generation = 0, page = 0;
+  function cell(tag, value) { const el = document.createElement(tag); el.textContent = value; return el; }
+  function table(target, headings, data) {
+    target.replaceChildren();
+    const head = document.createElement('thead'), hr = document.createElement('tr');
+    for (const heading of headings) { const th = cell('th', heading); th.scope = 'col'; hr.append(th); }
+    head.append(hr); target.append(head);
+    const body = document.createElement('tbody');
+    for (const values of data) { const tr = document.createElement('tr'); for (const value of values) tr.append(cell('td', value)); body.append(tr); }
+    target.append(body);
+  }
+  function preview() {
+    const rows = result ? result.rows.filter(r => !$('feesOnly').checked || r['Transaction Type'] === 'Fee') : [];
+    const lastPage = Math.max(0, Math.ceil(rows.length / 50) - 1); page = Math.min(page, lastPage);
+    table($('preview'), core.COLUMNS, rows.slice(page * 50, page * 50 + 50).map(r => core.COLUMNS.map(c => r[c])));
+    $('pageInfo').textContent = `${rows.length ? page * 50 + 1 : 0}–${Math.min(page * 50 + 50, rows.length)} of ${rows.length} rows`;
+    $('previous').disabled = page === 0; $('next').disabled = page === lastPage;
+  }
+  function render() {
+    result = core.convert(files, { confirmUnifiedPieces: $('ownAccount').checked }); page = 0;
+    $('results').hidden = false;
+    const feeCount = result.reports.reduce((n, r) => n + r.feeCount, 0);
+    const feeCents = result.reports.reduce((n, r) => n + r.feeCents, 0);
+    $('fileCount').textContent = files.length;
+    $('rowCount').textContent = result.rows.length;
+    $('feeCount').textContent = feeCount;
+    $('feeTotal').textContent = '$' + (feeCents / 100).toFixed(2);
+    table($('reports'), ['File', 'Platform', 'Transactions', 'Fee field', 'Fee rows', 'Fee total', 'Zero / status / duplicate skips'], result.reports.map(r => [r.name, r.platform || 'Unknown', r.transactions, r.feeField || 'Not found', r.feeCount, '$' + (r.feeCents / 100).toFixed(2), `${r.zero} / ${r.status} / ${r.duplicates}`]));
+    $('issues').replaceChildren();
+    for (const error of result.errors) $('issues').append(cell('li', error));
+    $('errorBox').hidden = !result.errors.length;
+    $('warnings').replaceChildren();
+    for (const r of result.reports) for (const warning of r.warnings) $('warnings').append(cell('li', r.name + ': ' + warning));
+    $('warningBox').hidden = !$('warnings').children.length;
+    $('download').disabled = !!result.errors.length || !result.rows.length;
+    $('downloadFees').disabled = !!result.errors.length || !feeCount;
+    $('status').textContent = result.errors.length ? `Review ${result.errors.length} error(s). Downloads are blocked until all files are valid.` : `${files.length} file(s) converted. Review the platform and fee totals below.`;
+    preview();
+  }
+  async function readFiles(selected) {
+    const run = ++generation;
+    files = []; result = null;
+    $('results').hidden = true; $('download').disabled = true; $('downloadFees').disabled = true;
+    $('status').textContent = 'Reading files…';
+    try {
+      const incoming = Array.from(selected);
+      if (!incoming.length) { $('status').textContent = 'No files selected.'; return; }
+      if (incoming.some(f => !/\.csv$/i.test(f.name))) throw new Error('Choose CSV exports only. PDF statements are not supported.');
+      if (incoming.reduce((n, f) => n + f.size, 0) > 25 * 1024 * 1024) throw new Error('Choose up to 25 MB of CSV files at a time.');
+      const loaded = await Promise.all(incoming.map(async f => ({ name: f.name, text: await f.text() })));
+      if (run !== generation) return;
+      files = loaded; render();
+    } catch (error) { if (run === generation) $('status').textContent = error.message; }
+  }
+  function download(rows, name) {
+    if (!result || result.errors.length || !rows.length) return;
+    const url = URL.createObjectURL(new Blob([core.csv(rows)], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  $('files').addEventListener('change', e => readFiles(e.target.files));
+  $('dropzone').addEventListener('dragover', e => { e.preventDefault(); $('dropzone').classList.add('dragover'); });
+  $('dropzone').addEventListener('dragleave', () => $('dropzone').classList.remove('dragover'));
+  $('dropzone').addEventListener('drop', e => { e.preventDefault(); $('dropzone').classList.remove('dragover'); readFiles(e.dataTransfer.files); });
+  $('ownAccount').addEventListener('change', () => { if (files.length) render(); });
+  $('feesOnly').addEventListener('change', () => { page = 0; preview(); });
+  $('previous').addEventListener('click', () => { page--; preview(); });
+  $('next').addEventListener('click', () => { page++; preview(); });
+  $('download').addEventListener('click', () => download(result.rows, 'Payment_Processor_Xero.csv'));
+  $('downloadFees').addEventListener('click', () => download(result.rows.filter(r => r['Transaction Type'] === 'Fee'), 'Payment_Processor_Fees_Review_Only.csv'));
+  $('reset').addEventListener('click', () => { generation++; files = []; result = null; $('files').value = ''; $('results').hidden = true; $('status').textContent = ''; });
+})();
+</script>
+</body></html>
